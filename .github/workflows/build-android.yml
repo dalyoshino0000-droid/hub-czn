@@ -17,7 +17,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-            - name: Build APK
+      - name: Build APK
         working-directory: android-app
         run: |
           sed -i 's/^DEFAULT_JVM_OPTS=.*/DEFAULT_JVM_OPTS="-Xmx64m -Xms64m"/' gradlew
