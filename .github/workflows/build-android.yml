@@ -1,31 +1,33 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch:
+workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+build:
+runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+steps:
+  - name: Checkout
+    uses: actions/checkout@v4
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+  - name: Setup Java
+    uses: actions/setup-java@v4
+    with:
+      distribution: temurin
+      java-version: '17'
 
-      - name: Build APK
-        working-directory: android-app
-        run: |
-          sed -i 's/^DEFAULT_JVM_OPTS=.*/DEFAULT_JVM_OPTS="-Xmx64m -Xms64m"/' gradlew
-          chmod +x gradlew
-          ./gradlew :app:assembleDebug
+  - name: Setup Gradle
+    uses: gradle/actions/setup-gradle@v4
+    with:
+      gradle-version: '8.6'
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Hub-CZN-Android
-          path: android-app/app/build/outputs/apk/debug/*.apk
+  - name: Build APK
+    working-directory: android-app
+    run: gradle :app:assembleDebug
+
+  - name: Upload APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: Hub-CZN-Android
+      path: android-app/app/build/outputs/apk/debug/*.apk
